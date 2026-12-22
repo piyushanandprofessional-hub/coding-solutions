@@ -26,15 +26,12 @@ Explanation: target = 12 occurs 3 times in the given array so the output is 3.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0.42 s  
+**Runtime:** 0.36 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-22T17:44:00.166Z  
+**Submitted:** 2026-12-22T17:44:31.765Z  
 
 ```java
-        return last - first + 1;
-    }
-
-    int firstOccurrence(int[] arr, int target) {
+    int lastOccurrence(int[] arr, int target) {
         int low = 0;
         int high = arr.length - 1;
         int ans = -1;
@@ -44,7 +41,7 @@ Explanation: target = 12 occurs 3 times in the given array so the output is 3.
 
             if (arr[mid] == target) {
                 ans = mid;
-                high = mid - 1;
+                low = mid + 1;
             }
             else if (arr[mid] < target) {
                 low = mid + 1;
@@ -55,7 +52,10 @@ Explanation: target = 12 occurs 3 times in the given array so the output is 3.
         }
 
         return ans;
+        
+        
     }
+}
 ```
 
 ---
